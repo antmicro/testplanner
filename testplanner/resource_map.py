@@ -25,6 +25,8 @@ TESTPLAN_LEVELS = [
 
 TESTPLAN_KEYWORDS = TESTPLAN_LEVELS + ["name", "filename"]
 
+DEFAULT_REGEX_FOR_NAMES = "^(.*)$"
+
 
 def glob_resources(
     base_dir: Path, pattern: str, engine: Optional[str] = None
@@ -202,7 +204,11 @@ class ResourceMap:
                 )
                 tocheck = "filename" if "filename" in entry else "name"
                 val = self.testplan_file if "filename" in entry else self.testplan
-            matched = self.template_match(entry[tocheck], val)
+            if tocheck in entry.keys():
+                regex_template = entry[tocheck]
+            else:
+                regex_template = DEFAULT_REGEX_FOR_NAMES
+            matched = self.template_match(regex_template, val)
             if not matched:
                 continue
             self.regex_groups[level[:-1]] = list(matched.groups())
