@@ -286,20 +286,20 @@ At each level (testplan, testpoint or test) it is possible to assign a specific 
 
 `testplans` consists of entries with:
 
-* `name` - regex rule for testplan's `name` field
+* `name` - regex rule for testplan's `name` field, defaults to `^(.*)$` when it is not specified
 * `filename` - regex rule for testplan's
 * optional resources specific to testplan, e.g. `source`
 * `testpoints` - list of testpoint-specific entries
 
 `testpoints` is an array of entries associated with testplans' testpoints:
 
-* `name` - regex rule for testpoint's `name` field
+* `name` - regex rule for testpoint's `name` field, defaults to `^(.*)$` when it is not specified
 * optional resources specific to testpoint, e.g. `source`
 * `tests` - list of test-specific entries
 
 `tests` is an array of entries associated with testpoints' tests:
 
-* `name` - regex rule for test's `name` field
+* `name` - regex rule for test's `name` field, defaults to `^(.*)$` when it is not specified
 * resources specific to test, e.g. `source`
 
 Resources supported by testplanner are:
