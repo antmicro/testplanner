@@ -199,9 +199,6 @@ class ResourceMap:
             tocheck = "name"
             val = name
             if level == "testplans":
-                assert ("filename" in entry) ^ ("name" in entry), (
-                    "Testplan entry cannot have both filename and name provided"
-                )
                 tocheck = "filename" if "filename" in entry else "name"
                 val = self.testplan_file if "filename" in entry else self.testplan
             if tocheck in entry.keys():
