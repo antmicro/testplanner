@@ -308,6 +308,7 @@ Resources supported by testplanner are:
 * `docs_html` - path or URL to the documentation regarding testplan, testpoint, test
 
 It is possible to add other resources, which can be used by tools associating testplanner.
+It is possible to define a single line tests and testpoints by providing path to the implementation of tests using `test` or `testpoint` instead of `source`.
 
 The first matching entry in file map will be used.
 
