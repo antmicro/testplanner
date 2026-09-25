@@ -192,21 +192,42 @@ class ResourceMap:
         if level not in entries:
             return False
         for entry in entries[level]:
+            if "testpoint" in entry:
+                source = entry.pop("testpoint")
+
+                obj = {
+                    "source": source,
+                }
+                obj.update(entry)
+
+                entry["testpoints"] = [obj]
+
+            if "test" in entry:
+                source = entry.pop("test")
+
+                obj = {
+                    "source": source,
+                }
+                obj.update(entry)
+
+                entry["tests"] = [obj]
+                
             if "path" in entry:
                 self.prefix = entry["path"]
             if "generic" in entry:
                 self.generic_template = entry["generic"]
+            if "tests" in entry and level == "testplans":
+                test_entry = entry.pop("tests")
+                entry["testpoints"] = [{"tests": test_entry}]
             if "source" in entry:
                 try:
-                    self.test_source = Path(
-                        self.resolve_template(entry['source'])
-                    )
+                    self.test_source = Path(self.resolve_template(entry["source"]))
                     # check other entries and add values from generic_template if there are not present
                     for key, item in self.generic_template.items():
                         if key not in entry.keys():
                             entry[key] = item
                 except UndefinedError:
-                    pass            
+                    pass
             tocheck = "name"
             val = name
             if level == "testplans":
